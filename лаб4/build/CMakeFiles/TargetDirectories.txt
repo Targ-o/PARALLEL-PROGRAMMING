@@ -1,0 +1,3 @@
+C:/Users/lomov/Downloads/Targ-o-Lab1-ParallelProgramming_correct_ver-234cb6a/Targ-o-Lab1-ParallelProgramming_correct_ver-234cb6a/build/CMakeFiles/matrix_multiply.dir
+C:/Users/lomov/Downloads/Targ-o-Lab1-ParallelProgramming_correct_ver-234cb6a/Targ-o-Lab1-ParallelProgramming_correct_ver-234cb6a/build/CMakeFiles/edit_cache.dir
+C:/Users/lomov/Downloads/Targ-o-Lab1-ParallelProgramming_correct_ver-234cb6a/Targ-o-Lab1-ParallelProgramming_correct_ver-234cb6a/build/CMakeFiles/rebuild_cache.dir

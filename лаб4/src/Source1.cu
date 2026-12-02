@@ -38,7 +38,6 @@ vector<vector<double>> readMatrix(const string& filename) {
     return matrix;
 }
 
-// Один поток CUDA вычисляет один элемент C[row][col]
 __global__ void matmulKernel(const double* A, const double* B, double* C, int n) {
     int col = blockIdx.x * blockDim.x + threadIdx.x;
     int row = blockIdx.y * blockDim.y + threadIdx.y;
@@ -52,7 +51,6 @@ __global__ void matmulKernel(const double* A, const double* B, double* C, int n)
     }
 }
 
-// bx, by - размер блока потоков; kernelMs - время только ядра (мс)
 vector<vector<double>> umnozenie(
     const vector<vector<double>>& A,
     const vector<vector<double>>& B,

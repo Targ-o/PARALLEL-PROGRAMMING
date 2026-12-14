@@ -38,7 +38,6 @@ vector<vector<double>> readMatrix(const string& filename) {
     return matrix;
 }
 
-// Один поток CUDA вычисляет один элемент C[row][col]
 __global__ void matmulKernel(const double* A, const double* B, double* C, int n) {
     int col = blockIdx.x * blockDim.x + threadIdx.x;
     int row = blockIdx.y * blockDim.y + threadIdx.y;
@@ -52,7 +51,6 @@ __global__ void matmulKernel(const double* A, const double* B, double* C, int n)
     }
 }
 
-// bx, by - размер блока потоков; kernelMs - время только ядра (мс)
 vector<vector<double>> umnozenie(
     const vector<vector<double>>& A,
     const vector<vector<double>>& B,
@@ -61,7 +59,6 @@ vector<vector<double>> umnozenie(
     int n = A.size();
     size_t bytes = static_cast<size_t>(n) * n * sizeof(double);
 
-    // сплющиваем матрицы в одномерные массивы
     vector<double> hA(static_cast<size_t>(n) * n), hB(hA.size()), hC(hA.size());
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
@@ -137,7 +134,6 @@ int main() {
             20, 200, 400, 800, 1200, 1600, 2000
         };
 
-        // конфигурации блока потоков (x, y), x*y <= 1024
         vector<pair<int, int>> blocks = {
             {4, 4}, {8, 8}, {16, 16}, {32, 8}, {8, 32}, {32, 32}, {128, 1}
         };
@@ -145,7 +141,7 @@ int main() {
         cudaDeviceProp prop;
         CUDA_CHECK(cudaGetDeviceProperties(&prop, 0));
         cout << "GPU: " << prop.name << "\n\n";
-        CUDA_CHECK(cudaFree(0));  // инициализация контекста вне замеров
+        CUDA_CHECK(cudaFree(0));  
 
         ofstream csv("results/timings.csv");
         csv << "n,block_x,block_y,grid_x,grid_y,kernel_s,total_s\n";
@@ -182,7 +178,6 @@ int main() {
 
                 int gx = (n + bx - 1) / bx, gy = (n + by - 1) / by;
 
-                // результат не должен зависеть от конфигурации
                 if (Cfirst.empty()) Cfirst = C;
                 else if (C != Cfirst)
                     throw runtime_error("results differ between configurations!");

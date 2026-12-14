@@ -1,0 +1,15 @@
+[mandelbrot serial]:		[327.326] ms
+Wrote image file mandelbrot-serial.ppm
+Thread 0: 168.012 ms
+Thread 1: 168.022 ms
+Thread 1: 166.922 ms
+Thread 0: 167.146 ms
+Thread 1: 170.493 ms
+Thread 0: 170.716 ms
+Thread 1: 171.395 ms
+Thread 0: 172.057 ms
+Thread 0: 169.360 ms
+Thread 1: 169.760 ms
+[mandelbrot thread]:		[167.455] ms
+Wrote image file mandelbrot-thread.ppm
+				(1.95x speedup from 2 threads)

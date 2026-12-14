@@ -2,12 +2,15 @@
 Ф-ция 1:
 
 <img width="707" height="920" alt="image" src="https://github.com/user-attachments/assets/ba509cb1-060f-434f-94a9-a688b85b4063" />
+
 Ф-ция 2:
 
 <img width="630" height="930" alt="image" src="https://github.com/user-attachments/assets/8d8b86ff-0466-4188-acd4-3744c6c2fe9c" />
+
 16 потоков:
 
 <img width="534" height="960" alt="image" src="https://github.com/user-attachments/assets/65f4d7f7-8fde-4cc4-9503-b09d9277d8fd" />
+
 
 ## 1. Цель работы
 распараллелить вычисление изображения множества
